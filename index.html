@@ -137,7 +137,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 10px}
   <div class="option"><input type="radio" name="q10" id="q10d" value="تطوير نفسي كهواية"><label for="q10d">تطوير نفسي كهواية</label></div>
  </div>
 </div>
-<div class="notice"><strong>الخصوصية :</strong> يهدف هذا الاستبيان إلى جمع معلومات وآراء المشاركين، بهدف المساهمة في دعم الشركات الناشئة ومساعدتها على التطور والنمو. <strong>sweetjourneyreview@gmail.com</strong> ليطّلع عليها مُعدّ الاستبيان. لا ترسليها إلا إذا كنتِ مرتاحة لذلك، ويمكنك ترك أي سؤال بلا إجابة أو مغادرة الصفحة دون إرسال.</div>
+<div class="notice"><strong>الخصوصية :</strong> يهدف هذا الاستبيان إلى جمع معلومات وآراء المشاركين، بهدف المساهمة في دعم الشركات الناشئة ومساعدتها على التطور والنمو. <strong></strong> </div>
 <div class="card">
  <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer">
   <input type="checkbox" id="consent" required style="margin-top:6px;flex:none">
@@ -191,7 +191,7 @@ document.getElementById('review').onclick=()=>{build();document.getElementById('
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  const consent=document.getElementById('consent');
- if(!consent.checked){consent.focus();alert('يرجى الموافقة أولاً، أو مغادرة الاستبيان دون إرسال.');return;}
+ if(!consent.checked){consent.focus();alert('يرجى الموافقة أولاً، أو مغادرة الاستبيان  .');return;}
  const answers=labels.map((q,i)=>form.querySelector(`input[name=\"q${i+1}\"]:checked`)?.value||'لم تتم الإجابة');
  build();
  const sendButton=document.getElementById('send');
