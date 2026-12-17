@@ -39,7 +39,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 10px}
  <h1>Sweet Journey</h1>
  <p>مساحة صغيرة للتعرّف على تجربتك، شغفك، وإبداعك في عالم الحلويات.</p>
 </section>
-<div class="notice"><strong>قبل البدء:</strong>هذا استبيان شخصي أُعدّ بمبادرة فردية، وليس صادراً عن شركة أو جهة تجارية. يتضمن أسئلة عن صناعة الحلويات، صmدون إجابة.</div>
+<div class="notice"><strong>قبل البدء:</strong> هذا استبيان شخصي أُعدّ بمبادرة فردية، وليس صادراً عن شركة أو جهة تجارية. يتضمن أسئلة عن صناعة الحلويات، . .</div>
 <div class="progress-wrap">
  <div class="progress-label"><span>تقدم الاستبيان</span><span id="count">0 من 10</span></div>
  <div class="track"><div class="fill" id="fill"></div></div>
@@ -137,19 +137,25 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 10px}
   <div class="option"><input type="radio" name="q10" id="q10d" value="تطوير نفسي كهواية"><label for="q10d">تطوير نفسي كهواية</label></div>
  </div>
 </div>
-<div class="notice">الإجابة اختيارية في جميع الأسئلة. عند اختيار «إنهاء»، ستظهر لك إجاباتك لتراجعيها. لا تُرسل هذه الصفحة الإجابات إلى أي خادم ولا تجمع بياناتك تلقائياً.</div>
+<div class="notice"><strong>الخصوصية والإرسال:</strong> هذا الاستبيان أعدّه شخصياً بلال، ويتضمن سؤالين اختياريين عن الحالة الزوجية ودعم الشريك. إذا اخترتِ الإرسال، فستُرسل إجاباتك العشر إلى البريد <strong>sweetjourneyreview@gmail.com</strong> ليطّلع عليها مُعدّ الاستبيان. لا ترسليها إلا إذا كنتِ مرتاحة لذلك، ويمكنك ترك أي سؤال بلا إجابة أو مغادرة الصفحة دون إرسال.</div>
+<div class="card">
+ <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer">
+  <input type="checkbox" id="consent" required style="margin-top:6px;flex:none">
+  <span>أوافق باختياري على إرسال الإجابات إلى البريد المذكور أعلاه، وأفهم أن مُعدّ الاستبيان سيطّلع عليها.</span>
+ </label>
+</div>
 <div class="actions">
  <button type="button" class="secondary" id="review">مراجعة الإجابات</button>
- <button type="submit" class="primary">إنهاء الاستبيان</button>
+ <button type="submit" class="primary" id="send">إرسال الإجابات</button>
 </div>
 </form>
 <section id="result" class="card resultbox">
  <div class="section-title">YOUR RESPONSES</div>
  <h2>شكراً لمشاركتك</h2>
- <p>هذه مراجعة لإجاباتك. يمكنك نسخها ومشاركتها مع الشخص الذي أعدّ الاستبيان.</p>
+ <p>هذه مراجعة لإجاباتك قبل الإرسال إلى البريد الموضح في إشعار الخصوصية.</p>
  <div id="summary" style="text-align:right"></div>
  <button class="primary" id="copy">نسخ الإجابات</button>
- <p class="small">لم يتم إرسال أي إجابة تلقائياً.</p>
+ <p class="small" id="sendStatus">لم يتم إرسال أي إجابة بعد.</p>
 </section>
 <footer>Sweet Journey · Personal questionnaire<br>استبيان شخصي مستقل، وليس خدمة صادرة عن شركة.</footer>
 </main>
@@ -182,7 +188,30 @@ function build(){
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.getElementById('review').onclick=()=>{build();document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});};
-form.addEventListener('submit',e=>{e.preventDefault();build();document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const consent=document.getElementById('consent');
+ if(!consent.checked){consent.focus();alert('يرجى الموافقة أولاً، أو مغادرة الاستبيان دون إرسال.');return;}
+ const answers=labels.map((q,i)=>form.querySelector(`input[name=\"q${i+1}\"]:checked`)?.value||'لم تتم الإجابة');
+ build();
+ const sendButton=document.getElementById('send');
+ const status=document.getElementById('sendStatus');
+ sendButton.disabled=true;sendButton.textContent='جارٍ إرسال الإجابات…';
+ status.textContent='جارٍ إرسال الإجابات إلى البريد المعلن عنه…';
+ try{
+  await fetch('https://script.google.com/macros/s/AKfycbzSEdgrCWYFNweZ4xGyT79nb9hi3Zht11j2bepLavVgYishI3ywT4IX_FlxwJeXnyKW/exec',{
+   method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify({consent:true,answers})
+  });
+  status.textContent='تم إرسال طلب الإرسال. لأن Google Apps Script لا يعيد تأكيداً مقروءاً من هذه الصفحة، يرجى التحقق من وصول الرسالة إلى البريد بعد قليل.';
+  sendButton.textContent='تم إرسال الطلب';
+ }catch(err){
+  status.textContent='تعذر إرسال الطلب. يرجى المحاولة لاحقاً أو عدم الإرسال.';
+  sendButton.disabled=false;sendButton.textContent='إعادة محاولة الإرسال';
+ }
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+});
 document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(build());document.getElementById('copy').textContent='تم النسخ';}catch(e){alert('تعذر النسخ تلقائياً. حددي الإجابات وانسخيها يدوياً.')}};
 </script>
 </body>
