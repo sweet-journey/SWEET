@@ -1,28 +1,189 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اكتشف مشاكل مطعمك</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1e8">
+<title>Sweet Journey | استبيان تجربة الحلويات</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#202124;background:#f5f6f8}*{box-sizing:border-box}body{margin:0;padding:24px 14px}.wrap{max-width:720px;margin:auto}.hero{background:#171717;color:white;border-radius:20px;padding:26px 22px;margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:26px}.hero p{margin:0;color:#dedede;line-height:1.7}.card{background:white;border:1px solid #e7e8eb;border-radius:16px;padding:18px;margin:12px 0}.q{font-weight:650;margin:0 0 11px;line-height:1.6}textarea{width:100%;min-height:82px;border:1px solid #d8dbe0;border-radius:10px;padding:12px;font:inherit;resize:vertical;outline:none}textarea:focus{border-color:#555;box-shadow:0 0 0 3px #0000000c}.hint{font-size:13px;color:#777;margin-top:7px}.send{width:100%;border:0;border-radius:12px;background:#159b54;color:white;font:inherit;font-weight:700;padding:16px;cursor:pointer;margin:14px 0 6px}.send:hover{background:#118448}.foot{text-align:center;color:#777;font-size:12px;margin:12px 0 24px}
+:root{--ink:#332a25;--muted:#83766c;--cream:#f7f1e8;--paper:#fffdf9;--rose:#a85d54;--line:#e9dfd3;--gold:#c39a61}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:22px 20px;display:flex;justify-content:center}.brand{font-family:Georgia,serif;letter-spacing:3px;font-size:20px;font-weight:bold;color:#63483d}
+main{max-width:760px;margin:0 auto;padding:0 16px 50px}
+.hero{overflow:hidden;border-radius:24px;background:linear-gradient(125deg,#4b352d,#88624f);color:#fff;padding:38px 30px;position:relative}
+.hero:after{content:"✦";position:absolute;left:28px;top:12px;font-size:90px;color:#ffffff20}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#f0d9bd}.hero h1{font-family:Georgia,serif;direction:ltr;text-align:right;font-size:38px;letter-spacing:2px;margin:8px 0}.hero p{margin:0;color:#f3e8de;max-width:520px}
+.notice{margin:18px 0;padding:14px 16px;background:#fff8ed;border:1px solid #ead8bf;border-radius:14px;color:#655345;font-size:13px}
+.progress-wrap{margin:22px 2px 16px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px}.track{height:6px;background:#e5dace;border-radius:9px;overflow:hidden}.fill{height:100%;width:0;background:var(--rose);transition:width .2s}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 5px 20px #513c2a08}
+.section-title{font-family:Georgia,serif;color:var(--rose);font-size:12px;letter-spacing:1.5px;margin:4px 0 14px;direction:ltr;text-align:right}
+.qhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.num{flex:none;width:30px;height:30px;border-radius:50%;background:#f4e8dc;color:var(--rose);display:grid;place-items:center;font-family:Georgia,serif;font-weight:bold}.question{font-weight:bold;font-size:16px;margin:1px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.option{position:relative}.option input{position:absolute;opacity:0;pointer-events:none}.option label{display:block;border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer;background:#fff;color:#5b5048;font-size:14px;transition:.15s}
+.option input:checked+label{border-color:var(--rose);background:#fbf0ed;color:#773e39;box-shadow:inset 0 0 0 1px var(--rose)}
+.option label:focus-within{outline:2px solid var(--gold)}
+.actions{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:24px}
+button{border:0;border-radius:12px;padding:13px 20px;font-size:14px;font-weight:bold;cursor:pointer}
+.primary{background:var(--rose);color:white}.secondary{background:#eee4d9;color:#5c4b40}.primary:disabled{opacity:.45;cursor:not-allowed}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 10px}
+#result{display:none}.resultbox{text-align:center;padding:35px 20px}.resultbox h2{font-family:Georgia,serif}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:560px){.hero{padding:30px 22px}.hero h1{font-size:31px}.options{grid-template-columns:1fr}.card{padding:18px}}
 </style>
 </head>
-<body><main class="wrap">
-<header class="hero"><h1>اكتشف مشاكل مطعمك</h1><p>نرغب في فهم جميع التحديات والصعوبات اليومية التي تواجه أصحاب المطاعم، مهما كان مجالها أو طبيعتها، سواء تعلّقت بالإدارة، أو الموظفين، أو المشتريات، أو المخزون، أو التكاليف، أو الزبائن، أو التكنولوجيا، أو أي جانب آخر من جوانب تسيير المطعم.
-نهدف إلى اكتشاف المشاكل الحقيقية، مهما بدت بسيطة أو معقدة، حتى نتمكن من ابتكار حلول عملية وفعّالة تساعد على تجاوزها وتحسين سير العمل. نرجو الإجابة بكل صراحة وذكر أي تفاصيل أو ملاحظات ترونها مهمة.</p></header>
+<body>
+<header><div class="brand">SWEET JOURNEY</div></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">THE ART OF PASTRY & CREATIVITY</div>
+ <h1>Sweet Journey</h1>
+ <p>مساحة صغيرة للتعرّف على تجربتك، شغفك، وإبداعك في عالم الحلويات.</p>
+</section>
+<div class="notice"><strong>قبل البدء:</strong>هذا استبيان شخصي أُعدّ بمبادرة فردية، وليس صادراً عن شركة أو جهة تجارية. يتضمن أسئلة عن صناعة الحلويات، صmدون إجابة.</div>
+<div class="progress-wrap">
+ <div class="progress-label"><span>تقدم الاستبيان</span><span id="count">0 من 10</span></div>
+ <div class="track"><div class="fill" id="fill"></div></div>
+</div>
 <form id="survey">
-<section class="card"><p class="q">1. ما أكثر شيء يسبب لك الصداع أثناء العمل؟</p><textarea name="q1" placeholder="اكتب إجابتك هنا..."></textarea></section>
-<section class="card"><p class="q">2. ما المهمة التي تستهلك وقتاً أكثر مما ينبغي؟</p><textarea name="q2" placeholder="اكتب إجابتك هنا..."></textarea></section>
-<section class="card"><p class="q">3. أين تخسر المال دون أن تنتبه؟</p><textarea name="q3" placeholder="اكتب إجابتك هنا..."></textarea></section>
-<section class="card"><p class="q">4. ما الأخطاء التي تتكرر من الموظفين؟</p><textarea name="q4" placeholder="اكتب إجابتك هنا..."></textarea></section>
-<section class="card"><p class="q">5. ما الشيء الذي تعتمد فيه على الورقة والقلم أو Excel؟</p><textarea name="q5" placeholder="اكتب إجابتك هنا..."></textarea></section>
-<section class="card"><p class="q">6. ما أكثر شيء يزعج الزبائن؟</p><textarea name="q6" placeholder="اكتب إجابتك هنا..."></textarea></section>
-<section class="card"><p class="q">7. ما المشكلة التي حاولت حلها ولم تجد لها حلاً مناسباً؟</p><textarea name="q7" placeholder="اكتب إجابتك هنا..."></textarea></section>
-<section class="card"><p class="q">8. لو استطعت شراء جهاز أو منتج يحل مشكلة واحدة في مطعمك، ماذا تختار؟</p><textarea name="q8" placeholder="اكتب إجابتك هنا..."></textarea></section>
-<section class="card"><p class="q">9. شيء آخر</p><textarea name="other" placeholder="هل هناك مشكلة أو فكرة أو ملاحظة أخرى تريد إضافتها؟"></textarea><div class="hint">مساحة حرة لأي شيء لم تتطرق إليه الأسئلة السابقة.</div></section>
-<button class="send" type="submit">إرسال الإجابات عبر واتساب</button>
-</form><p class="foot">شكراً لمشاركتك — رأيك يساعدنا على إيجاد حلول أفضل للمطاعم.</p>
+<div class="card">
+ <div class="section-title">LIFESTYLE & BALANCE</div>
+ <div class="qhead"><div class="num">01</div><p class="question">كيف توفقين بين شغفك بصناعة الحلويات وحياتك الزوجية؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q1" id="q1a" value="متزوجة وأجد توازناً جيداً"><label for="q1a">متزوجة وأجد توازناً جيداً</label></div>
+  <div class="option"><input type="radio" name="q1" id="q1b" value="متزوجة وأواجه بعض صعوبات التوفيق"><label for="q1b">متزوجة وأواجه بعض صعوبات التوفيق</label></div>
+  <div class="option"><input type="radio" name="q1" id="q1c" value="غير متزوجة حالياً"><label for="q1c">غير متزوجة حالياً</label></div>
+  <div class="option"><input type="radio" name="q1" id="q1d" value="أفضل عدم الإجابة"><label for="q1d">أفضل عدم الإجابة</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="qhead"><div class="num">02</div><p class="question">هل تجدين دعماً من شريك حياتك في ممارسة هوايتك؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q2" id="q2a" value="نعم، يشجعني باستمرار"><label for="q2a">نعم، يشجعني باستمرار</label></div>
+  <div class="option"><input type="radio" name="q2" id="q2b" value="أحياناً"><label for="q2b">أحياناً</label></div>
+  <div class="option"><input type="radio" name="q2" id="q2c" value="لا يوجد شريك حالياً"><label for="q2c">لا يوجد شريك حالياً</label></div>
+  <div class="option"><input type="radio" name="q2" id="q2d" value="أفضل عدم الإجابة"><label for="q2d">أفضل عدم الإجابة</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="section-title">YOUR PASTRY EXPERIENCE</div>
+ <div class="qhead"><div class="num">03</div><p class="question">ما نوع الحلويات الذي تستمتعين بصناعته أكثر؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q3" id="q3a" value="الحلويات التقليدية"><label for="q3a">الحلويات التقليدية</label></div>
+  <div class="option"><input type="radio" name="q3" id="q3b" value="الكيك والتزيين"><label for="q3b">الكيك والتزيين</label></div>
+  <div class="option"><input type="radio" name="q3" id="q3c" value="الشوكولاتة والحلويات العصرية"><label for="q3c">الشوكولاتة والحلويات العصرية</label></div>
+  <div class="option"><input type="radio" name="q3" id="q3d" value="المعجنات والمخبوزات"><label for="q3d">المعجنات والمخبوزات</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="qhead"><div class="num">04</div><p class="question">كيف تقيمين مستواك في صناعة الحلويات؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q4" id="q4a" value="مبتدئة"><label for="q4a">مبتدئة</label></div>
+  <div class="option"><input type="radio" name="q4" id="q4b" value="متوسطة"><label for="q4b">متوسطة</label></div>
+  <div class="option"><input type="radio" name="q4" id="q4c" value="متقدمة"><label for="q4c">متقدمة</label></div>
+  <div class="option"><input type="radio" name="q4" id="q4d" value="محترفة"><label for="q4d">محترفة</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="qhead"><div class="num">05</div><p class="question">ما الذي يلهمك عند ابتكار وصفة جديدة؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q5" id="q5a" value="تجارب الآخرين"><label for="q5a">تجارب الآخرين</label></div>
+  <div class="option"><input type="radio" name="q5" id="q5b" value="مواقع التواصل الاجتماعي"><label for="q5b">مواقع التواصل الاجتماعي</label></div>
+  <div class="option"><input type="radio" name="q5" id="q5c" value="الخيال والتجربة الشخصية"><label for="q5c">الخيال والتجربة الشخصية</label></div>
+  <div class="option"><input type="radio" name="q5" id="q5d" value="الوصفات التقليدية"><label for="q5d">الوصفات التقليدية</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="qhead"><div class="num">06</div><p class="question">ما أكثر تحدٍ تواجهينه؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q6" id="q6a" value="ضبط المقادير"><label for="q6a">ضبط المقادير</label></div>
+  <div class="option"><input type="radio" name="q6" id="q6b" value="التزيين والتقديم"><label for="q6b">التزيين والتقديم</label></div>
+  <div class="option"><input type="radio" name="q6" id="q6c" value="ابتكار نكهات جديدة"><label for="q6c">ابتكار نكهات جديدة</label></div>
+  <div class="option"><input type="radio" name="q6" id="q6d" value="إدارة الوقت"><label for="q6d">إدارة الوقت</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="qhead"><div class="num">07</div><p class="question">هل سبق أن فكرتِ في تحويل شغفك إلى مشروع تجاري؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q7" id="q7a" value="نعم، لدي مشروع بالفعل"><label for="q7a">نعم، لدي مشروع بالفعل</label></div>
+  <div class="option"><input type="radio" name="q7" id="q7b" value="نعم، أخطط لذلك"><label for="q7b">نعم، أخطط لذلك</label></div>
+  <div class="option"><input type="radio" name="q7" id="q7c" value="أفكر في الأمر"><label for="q7c">أفكر في الأمر</label></div>
+  <div class="option"><input type="radio" name="q7" id="q7d" value="لا، أفضل أن تبقى هواية"><label for="q7d">لا، أفضل أن تبقى هواية</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="qhead"><div class="num">08</div><p class="question">ما الإنجاز الذي تفخرين به أكثر؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q8" id="q8a" value="إعداد وصفة خاصة بي"><label for="q8a">إعداد وصفة خاصة بي</label></div>
+  <div class="option"><input type="radio" name="q8" id="q8b" value="إتقان وصفة صعبة"><label for="q8b">إتقان وصفة صعبة</label></div>
+  <div class="option"><input type="radio" name="q8" id="q8c" value="الحصول على إعجاب الزبائن"><label for="q8c">الحصول على إعجاب الزبائن</label></div>
+  <div class="option"><input type="radio" name="q8" id="q8d" value="تطوير مهاراتي بشكل ملحوظ"><label for="q8d">تطوير مهاراتي بشكل ملحوظ</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="qhead"><div class="num">09</div><p class="question">كيف تصفين أسلوبك في العمل؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q9" id="q9a" value="دقيقة وأهتم بالتفاصيل"><label for="q9a">دقيقة وأهتم بالتفاصيل</label></div>
+  <div class="option"><input type="radio" name="q9" id="q9b" value="مبدعة وأحب التجربة"><label for="q9b">مبدعة وأحب التجربة</label></div>
+  <div class="option"><input type="radio" name="q9" id="q9c" value="سريعة وعملية"><label for="q9c">سريعة وعملية</label></div>
+  <div class="option"><input type="radio" name="q9" id="q9d" value="أحب الجمع بين كل ذلك"><label for="q9d">أحب الجمع بين كل ذلك</label></div>
+ </div>
+</div>
+<div class="card">
+ <div class="qhead"><div class="num">10</div><p class="question">ما طموحك الأكبر في هذا المجال؟</p></div>
+ <div class="options">
+  <div class="option"><input type="radio" name="q10" id="q10a" value="امتلاك محل حلويات خاص"><label for="q10a">امتلاك محل حلويات خاص</label></div>
+  <div class="option"><input type="radio" name="q10" id="q10b" value="إنشاء علامة تجارية"><label for="q10b">إنشاء علامة تجارية</label></div>
+  <div class="option"><input type="radio" name="q10" id="q10c" value="العمل كمحترفة متخصصة"><label for="q10c">العمل كمحترفة متخصصة</label></div>
+  <div class="option"><input type="radio" name="q10" id="q10d" value="تطوير نفسي كهواية"><label for="q10d">تطوير نفسي كهواية</label></div>
+ </div>
+</div>
+<div class="notice">الإجابة اختيارية في جميع الأسئلة. عند اختيار «إنهاء»، ستظهر لك إجاباتك لتراجعيها. لا تُرسل هذه الصفحة الإجابات إلى أي خادم ولا تجمع بياناتك تلقائياً.</div>
+<div class="actions">
+ <button type="button" class="secondary" id="review">مراجعة الإجابات</button>
+ <button type="submit" class="primary">إنهاء الاستبيان</button>
+</div>
+</form>
+<section id="result" class="card resultbox">
+ <div class="section-title">YOUR RESPONSES</div>
+ <h2>شكراً لمشاركتك</h2>
+ <p>هذه مراجعة لإجاباتك. يمكنك نسخها ومشاركتها مع الشخص الذي أعدّ الاستبيان.</p>
+ <div id="summary" style="text-align:right"></div>
+ <button class="primary" id="copy">نسخ الإجابات</button>
+ <p class="small">لم يتم إرسال أي إجابة تلقائياً.</p>
+</section>
+<footer>Sweet Journey · Personal questionnaire<br>استبيان شخصي مستقل، وليس خدمة صادرة عن شركة.</footer>
 </main>
 <script>
-document.getElementById('survey').addEventListener('submit',function(e){e.preventDefault();const f=new FormData(this);const labels=['ما أكثر شيء يسبب لك الصداع أثناء العمل؟','ما المهمة التي تستهلك وقتاً أكثر مما ينبغي؟','أين تخسر المال دون أن تنتبه؟','ما الأخطاء التي تتكرر من الموظفين؟','ما الشيء الذي تعتمد فيه على الورقة والقلم أو Excel؟','ما أكثر شيء يزعج الزبائن؟','ما المشكلة التي حاولت حلها ولم تجد لها حلاً مناسباً؟','لو استطعت شراء جهاز أو منتج يحل مشكلة واحدة في مطعمك، ماذا تختار؟'];let msg='إجابات استبيان مشاكل المطعم\n\n';labels.forEach((label,i)=>{const v=(f.get('q'+(i+1))||'').trim();msg+=(i+1)+'. '+label+'\n'+(v||'لم تتم الإجابة')+'\n\n'});const other=(f.get('other')||'').trim();msg+='شيء آخر:\n'+(other||'لا توجد إضافة')+'\n';const url='https://wa.me/212694218259?text='+encodeURIComponent(msg);window.open(url,'_blank');});
-</script></body></html>
+const form=document.getElementById('survey'), fill=document.getElementById('fill'), count=document.getElementById('count');
+const labels=[
+'كيف توفقين بين شغفك بصناعة الحلويات وحياتك الزوجية؟',
+'هل تجدين دعماً من شريك حياتك في ممارسة هوايتك؟',
+'ما نوع الحلويات الذي تستمتعين بصناعته أكثر؟',
+'كيف تقيمين مستواك في صناعة الحلويات؟',
+'ما الذي يلهمك عند ابتكار وصفة جديدة؟',
+'ما أكثر تحدٍ تواجهينه؟',
+'هل سبق أن فكرتِ في تحويل شغفك إلى مشروع تجاري؟',
+'ما الإنجاز الذي تفخرين به أكثر؟',
+'كيف تصفين أسلوبك في العمل؟',
+'ما طموحك الأكبر في هذا المجال؟'
+];
+function update(){
+ const n=[...Array(10)].filter((_,i)=>form.querySelector(`input[name="q${i+1}"]:checked`)).length;
+ count.textContent=`${n} من 10`;fill.style.width=(n*10)+'%';
+}
+form.addEventListener('change',update);
+function build(){
+ const rows=labels.map((q,i)=>{
+  const v=form.querySelector(`input[name="q${i+1}"]:checked`);
+  return `<p><strong>${String(i+1).padStart(2,'0')}. ${q}</strong><br>${v?escapeHtml(v.value):'لم تتم الإجابة'}</p>`;
+ }).join('');
+ document.getElementById('summary').innerHTML=rows;
+ return labels.map((q,i)=>`${i+1}. ${q}\n${form.querySelector(`input[name="q${i+1}"]:checked`)?.value||'لم تتم الإجابة'}`).join('\n\n');
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('review').onclick=()=>{build();document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});};
+form.addEventListener('submit',e=>{e.preventDefault();build();document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(build());document.getElementById('copy').textContent='تم النسخ';}catch(e){alert('تعذر النسخ تلقائياً. حددي الإجابات وانسخيها يدوياً.')}};
+</script>
+</body>
+</html>
